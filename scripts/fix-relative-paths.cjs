@@ -3,6 +3,26 @@ const path = require('path');
 
 const distDir = path.join(__dirname, '..', 'dist');
 
+// 0. 将专题页与 /posts/ 下的目录型输出转换为扁平 .html 静态路由 (/tizi-tuijian.html 与 /posts/*.html)
+const tiziDir = path.join(distDir, 'tizi-tuijian');
+const tiziIndex = path.join(tiziDir, 'index.html');
+if (fs.existsSync(tiziIndex)) {
+  fs.copyFileSync(tiziIndex, path.join(distDir, 'tizi-tuijian.html'));
+  fs.rmSync(tiziDir, { recursive: true, force: true });
+}
+
+const postsDir = path.join(distDir, 'posts');
+if (fs.existsSync(postsDir)) {
+  fs.readdirSync(postsDir).forEach((entry) => {
+    const entryDir = path.join(postsDir, entry);
+    const entryIndex = path.join(entryDir, 'index.html');
+    if (fs.statSync(entryDir).isDirectory() && fs.existsSync(entryIndex)) {
+      fs.copyFileSync(entryIndex, path.join(postsDir, `${entry}.html`));
+      fs.rmSync(entryDir, { recursive: true, force: true });
+    }
+  });
+}
+
 function getAllFiles(dir, ext = '.html') {
   let results = [];
   if (!fs.existsSync(dir)) return results;
@@ -42,6 +62,9 @@ htmlFiles.forEach((filePath) => {
   content = content
     .replace(/href="\/"/g, `href="${prefix}index.html"`)
     .replace(/href="\/#airports-section"/g, `href="${prefix}index.html#airports-section"`)
+    .replace(/href="\/tizi-tuijian\.html"/g, `href="${prefix}tizi-tuijian.html"`)
+    .replace(/href="\/posts\/([a-zA-Z0-9_-]+)\.html"/g, `href="${prefix}posts/$1.html"`)
+    .replace(/href="\/go\.html/g, `href="${prefix}go.html`)
     .replace(/href="\/wiki"/g, `href="${prefix}wiki/index.html"`)
     .replace(/href="\/clients"/g, `href="${prefix}clients/index.html"`)
     .replace(/href="\/warnings"/g, `href="${prefix}warnings/index.html"`)
@@ -82,7 +105,7 @@ htmlFiles.forEach((filePath) => {
 });
 
 // 4. 同步全量静态产物到根目录（确保无论托管平台从 dist 目录还是根目录部署，CSS、JS 与页面均 100% 正常渲染）
-const foldersToSync = ['assets', '_astro', 'airports', 'blog', 'clients', 'coupons', 'go', 'rankings', 'warnings', 'wiki'];
+const foldersToSync = ['assets', '_astro', 'airports', 'blog', 'clients', 'coupons', 'go', 'posts', 'rankings', 'warnings', 'wiki'];
 foldersToSync.forEach((folder) => {
   const src = path.join(distDir, folder);
   const dest = path.join(__dirname, '..', folder);
@@ -93,6 +116,8 @@ foldersToSync.forEach((folder) => {
 
 const filesToSync = [
   'index.html',
+  'tizi-tuijian.html',
+  'go.html',
   'robots.txt',
   'sitemap-0.xml',
   'sitemap-index.xml',

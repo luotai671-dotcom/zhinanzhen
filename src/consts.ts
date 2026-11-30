@@ -3,13 +3,13 @@ export const SITE_CONFIG = {
   name: '机场指南针',
   englishName: 'AirportCompass',
   siteUrl: 'https://jichangznz.blog',
-  titleSuffix: ' - 机场指南针 | 2026顶级机场推荐与评测导航',
-  defaultTitle: '2026顶级机场推荐与评测导航 | 稳定IEPL专线·ChatGPT解锁·4K秒开',
-  defaultDescription: '专注2026全网优质SS/V2Ray/Trojan/Hysteria2机场节点深度实测。提供晚高峰千兆测速、原生IP流媒体/ChatGPT解锁矩阵、独家限时优惠码与新手Clash/Sing-box订阅配置教程。',
+  titleSuffix: ' - 机场指南针 | 2026 机场推荐与实测导航',
+  defaultTitle: '机场推荐 2026 | 稳定机场推荐 · 便宜机场推荐 · 专线机场推荐 - 机场指南针',
+  defaultDescription: '2026 机场推荐与稳定机场推荐权威实测榜单：专注便宜机场推荐、专线机场推荐（IEPL/IPLC）、高速机场推荐与靠谱老牌机场推荐。提供晚高峰千兆测速、原生IP解锁检测与跑路风险预警。',
   keywords: [
-    '机场推荐', '2026机场推荐', '科学上网机场', 'IEPL专线机场', 'IPLC专线',
-    '稳定机场', '便宜机场', 'ChatGPT机场', 'Netflix流媒体解锁机场',
-    'Clash节点', 'Sing-box订阅', 'Hysteria2节点', '机场优惠码', '高速梯子'
+    '机场推荐', '稳定机场推荐', '便宜机场推荐', '专线机场推荐',
+    '机场推荐 2026', '2026 机场推荐', '高速机场推荐', '好用机场推荐',
+    '靠谱机场推荐', '老牌机场推荐'
   ],
   author: {
     name: '机场极客实验室 (Compass Tech Lab)',

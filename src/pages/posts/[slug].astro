@@ -1,0 +1,265 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import airportsData from '../../data/airports.json';
+import { SEO_POSTS, type SeoPost } from '../../data/seoPosts';
+import { SITE_CONFIG } from '../../consts';
+import {
+  Calendar,
+  Clock,
+  Tag,
+  ArrowRight,
+  ExternalLink,
+  HelpCircle,
+  Sparkles,
+  BookOpen,
+} from 'lucide-astro';
+
+export function getStaticPaths() {
+  return SEO_POSTS.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: SeoPost;
+}
+
+const { post } = Astro.props;
+const canonicalUrl = `${SITE_CONFIG.siteUrl}/posts/${post.slug}.html`;
+
+const recommendedAirports = post.recommendedAirportIds
+  .map((id) => airportsData.find((a) => a.id === id))
+  .filter((a): a is NonNullable<typeof a> => Boolean(a));
+
+const relatedPosts = post.relatedSlugs
+  .map((slug) => SEO_POSTS.find((p) => p.slug === slug))
+  .filter((p): p is SeoPost => Boolean(p));
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: post.title,
+  description: post.description,
+  keywords: post.keywords.join(', '),
+  author: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.author.name,
+    url: SITE_CONFIG.siteUrl,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.publisher.name,
+    logo: {
+      '@type': 'ImageObject',
+      url: SITE_CONFIG.publisher.logo,
+    },
+  },
+  datePublished: post.pubDate,
+  dateModified: post.pubDate,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: post.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={post.title}
+  description={post.description}
+  canonicalUrl={canonicalUrl}
+  type="article"
+  publishedTime={new Date(post.pubDate)}
+  modifiedTime={new Date(post.pubDate)}
+  schema={[articleSchema, faqSchema]}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Breadcrumbs -->
+    <nav class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-indigo-600 dark:hover:text-sky-400 font-medium">首页（{post.homeAnchorText}）</a>
+      <span>/</span>
+      <a href="/tizi-tuijian.html" class="hover:text-indigo-600 dark:hover:text-sky-400 font-medium">专题指南</a>
+      <span>/</span>
+      <span class="text-slate-800 dark:text-slate-200 font-semibold truncate">{post.badge}</span>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Main Article Column -->
+      <div class="lg:col-span-8 space-y-8">
+        <article class="p-6 sm:p-9 rounded-3xl bg-white dark:bg-surface-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-7">
+          <!-- Article Header -->
+          <header class="border-b border-slate-100 dark:border-slate-800 pb-6 space-y-4">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-2.5 py-0.5 rounded-full font-bold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-sky-300 border border-indigo-200 dark:border-indigo-500/30">
+                {post.category}
+              </span>
+              <span class="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400">
+                <Calendar class="w-3.5 h-3.5" />
+                <span>更新于 {post.pubDate}</span>
+              </span>
+              <span class="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400">
+                <Clock class="w-3.5 h-3.5" />
+                <span>阅读约 {post.readingTime}</span>
+              </span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl lg:text-[2rem] font-black text-slate-900 dark:text-white tracking-tight leading-snug">
+              {post.title}
+            </h1>
+
+            <div class="flex flex-wrap gap-1.5">
+              {post.keywords.map((kw) => (
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                  <Tag class="w-3 h-3 text-slate-400" />
+                  {kw}
+                </span>
+              ))}
+            </div>
+          </header>
+
+          <!-- Intro Paragraph (contains Star-Topology link back to /) -->
+          <div class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-surface-950 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800" set:html={post.introHtml} />
+
+          <!-- Main Body Sections -->
+          <div class="prose prose-slate dark:prose-invert max-w-none prose-headings:font-black prose-headings:tracking-tight prose-h2:text-xl prose-h2:mt-8 prose-h2:mb-3 prose-p:text-sm sm:prose-p:text-[15px] prose-p:leading-relaxed prose-li:text-sm sm:prose-li:text-[15px] prose-code:text-indigo-600 dark:prose-code:text-sky-400 prose-code:bg-slate-100 dark:prose-code:bg-slate-800 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded">
+            {post.sections.map((sec) => (
+              <section class="space-y-3">
+                <h2>{sec.heading}</h2>
+                <div set:html={sec.html} />
+              </section>
+            ))}
+          </div>
+
+          <!-- Comparison Table -->
+          <section class="space-y-3 pt-2">
+            <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
+              {post.comparisonTable.caption}
+            </h2>
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="bg-slate-50 dark:bg-surface-950 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    {post.comparisonTable.headers.map((h) => (
+                      <th class="py-3 px-3.5 font-bold whitespace-nowrap">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                  {post.comparisonTable.rows.map((row) => (
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                      {row.map((cell, idx) => (
+                        <td class={`py-3 px-3.5 ${idx === 0 ? 'font-bold text-slate-900 dark:text-white' : ''}`}>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Quick Recommended Cards (All external links via /go.html + rel="nofollow sponsored noopener") -->
+          <section class="space-y-3 pt-2">
+            <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+              <Sparkles class="w-5 h-5 text-amber-500" />
+              <span>本文实测推荐机场直达通道</span>
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {recommendedAirports.map((airport) => (
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-surface-950 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-black text-sm text-slate-900 dark:text-white">{airport.logo} {airport.name}</span>
+                      <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">{airport.priceRange}</span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">{airport.tagline}</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <a
+                      href={`/go.html?id=${airport.id}`}
+                      target="_blank"
+                      rel="nofollow sponsored noopener"
+                      class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition-colors"
+                    >
+                      <span>直达官网（券:{airport.coupon?.code || '官网'}）</span>
+                      <ExternalLink class="w-3.5 h-3.5" />
+                    </a>
+                    <a
+                      href={airport.reviewUrl}
+                      class="px-3 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100"
+                    >
+                      评测
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <!-- FAQ Section -->
+          <section class="space-y-3 pt-2">
+            <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+              <HelpCircle class="w-5 h-5 text-indigo-600" />
+              <span>常见问题解答（FAQ）</span>
+            </h2>
+            <div class="space-y-3">
+              {post.faqs.map((faq) => (
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-surface-950 border border-slate-200/80 dark:border-slate-800">
+                  <h3 class="font-bold text-sm text-slate-900 dark:text-white">{faq.q}</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">{faq.a}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <!-- Summary Block (Star-Topology link back to /) -->
+          <section class="p-5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-500/30 space-y-2">
+            <h2 class="text-base font-black text-slate-900 dark:text-white">文末总结与选型建议</h2>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed" set:html={post.summaryHtml} />
+          </section>
+
+          <!-- Related Deep-Dive Posts (Cross-linking to eliminate orphan pages) -->
+          <section class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+            <h2 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+              <BookOpen class="w-4 h-4 text-indigo-600" />
+              <span>相关深度测评推荐</span>
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              {relatedPosts.map((rel) => (
+                <a
+                  href={`/posts/${rel.slug}.html`}
+                  class="p-3.5 rounded-2xl bg-slate-50 dark:bg-surface-950 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors flex flex-col justify-between gap-2"
+                >
+                  <span class="text-[10px] font-bold text-indigo-600 dark:text-sky-400">{rel.badge}</span>
+                  <span class="font-bold text-slate-800 dark:text-slate-200 leading-snug line-clamp-2">{rel.title}</span>
+                  <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500">
+                    <span>阅读全文</span>
+                    <ArrowRight class="w-3 h-3" />
+                  </span>
+                </a>
+              ))}
+            </div>
+          </section>
+        </article>
+      </div>
+
+      <!-- Sidebar (Contains Home Link & Hot Tutorials) -->
+      <div class="lg:col-span-4 sticky top-20">
+        <Sidebar />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

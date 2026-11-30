@@ -20,9 +20,11 @@ function robustSitemap() {
         // 过滤合规页面：排除 /go/ 推广跳转页、404、纯文本及 xml 接口
         const validUrls = pages
           .map((p) => {
-            let pathname = p.pathname.replace(/^\//, '');
-            if (pathname && !pathname.endsWith('/')) pathname += '/';
-            return `${siteUrl}/${pathname}`;
+            let pathname = p.pathname.replace(/^\//, '').replace(/\/$/, '');
+            if (!pathname) return `${siteUrl}/`;
+            if (pathname === 'tizi-tuijian') return `${siteUrl}/tizi-tuijian.html`;
+            if (pathname.startsWith('posts/')) return `${siteUrl}/${pathname}.html`;
+            return `${siteUrl}/${pathname}/`;
           })
           .filter((url) => {
             return (
@@ -37,7 +39,7 @@ function robustSitemap() {
 
         const uniqueUrls = Array.from(new Set(validUrls)).sort();
 
-        // 1. 生成 sitemap-0.xml
+        // 1. 生成 sitemap-0.xml 与根目录 sitemap.xml（含精确 priority: 首页 1.0, 专题页 0.9, 文章页 0.8）
         const urlEntries = uniqueUrls
           .map((url) => {
             let priority = '0.7';
@@ -45,9 +47,16 @@ function robustSitemap() {
             if (url === `${siteUrl}/`) {
               priority = '1.0';
               changefreq = 'daily';
-            } else if (url.includes('/airports/') || url.includes('/rankings/')) {
+            } else if (
+              url === `${siteUrl}/tizi-tuijian.html` ||
+              url.includes('/airports/') ||
+              url.includes('/rankings/')
+            ) {
               priority = '0.9';
               changefreq = 'daily';
+            } else if (url.includes('/posts/')) {
+              priority = '0.8';
+              changefreq = 'weekly';
             }
             return `  <url>\n    <loc>${url}</loc>\n    <lastmod>${now}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
           })
@@ -55,11 +64,11 @@ function robustSitemap() {
 
         const sitemap0Content = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlEntries}\n</urlset>\n`;
         fs.writeFileSync(path.join(outDir, 'sitemap-0.xml'), sitemap0Content, 'utf8');
+        fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemap0Content, 'utf8');
 
-        // 2. 生成 sitemap-index.xml 及兼容的 sitemap.xml
+        // 2. 生成 sitemap-index.xml
         const sitemapIndexContent = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap>\n    <loc>${siteUrl}/sitemap-0.xml</loc>\n    <lastmod>${now}</lastmod>\n  </sitemap>\n</sitemapindex>\n`;
         fs.writeFileSync(path.join(outDir, 'sitemap-index.xml'), sitemapIndexContent, 'utf8');
-        fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemapIndexContent, 'utf8');
 
         console.log(`[robust-sitemap] Successfully generated sitemaps with ${uniqueUrls.length} URLs!`);
       },

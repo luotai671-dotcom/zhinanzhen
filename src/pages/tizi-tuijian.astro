@@ -1,0 +1,333 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import airportsData from '../data/airports.json';
+import { SITE_CONFIG } from '../consts';
+import {
+  Smartphone,
+  Monitor,
+  Layers,
+  ShieldCheck,
+  Zap,
+  ArrowRight,
+  ExternalLink,
+  CheckCircle2,
+  HelpCircle,
+  Sparkles,
+} from 'lucide-astro';
+
+const activeAirports = airportsData.filter((a) => !a.isWarning && a.status === 'normal').slice(0, 6);
+
+const pageTitle = '2026 梯子推荐：好用的稳定梯子推荐、手机/电脑梯子与科学上网软件推荐';
+const pageDescription =
+  '2026 梯子推荐专题页：按手机梯子推荐、电脑梯子推荐与科学上网软件推荐三大维度实测整理，覆盖好用的梯子推荐、稳定梯子推荐、便宜梯子推荐及科学上网机场推荐方案。';
+const canonicalUrl = `${SITE_CONFIG.siteUrl}/tizi-tuijian.html`;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '2026 梯子推荐和科学上网软件推荐有什么区别？',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: '梯子通常由两部分组成：本地运行的科学上网软件（客户端，如 Clash Verge Rev、Shadowrocket 小火箭、v2rayN、sing-box）以及提供跨境线路的机场订阅服务。客户端本身免费或一次性买断，真正决定速度与稳定性的是后端节点线路。',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '手机梯子推荐用什么软件和订阅方案最省心？',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'iPhone/iPad 手机梯子推荐首选 Shadowrocket（小火箭）或 Stash；安卓手机梯子推荐 Clash Meta for Android、v2rayNG 或 Hiddify。订阅方面建议选择支持一键导入且具备 IEPL 专线的月付方案，如闪电鼠或大佬云。',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '电脑梯子推荐哪款科学上网软件？',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Windows 与 macOS 电脑梯子推荐首选开源免费的 Clash Verge Rev（支持 Mihomo 内核与 TUN 虚拟网卡全局接管），进阶用户或开发者可选用 v2rayN、sing-box 或 macOS 专属的 Surge。',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '便宜梯子推荐选哪种计费方式最不容易踩坑？',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: '预算有限时，建议选择月付 ¥7~¥15 的平价专线（如光年梯、环球梯、闪电鼠）或不限时按量计费套餐，切勿轻信“1元包年”等低价年付套路。',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} canonicalUrl={canonicalUrl} schema={faqSchema}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-indigo-600 dark:hover:text-sky-400 font-medium">首页（机场推荐）</a>
+      <span>/</span>
+      <span class="text-slate-800 dark:text-slate-200 font-semibold">2026 梯子推荐专题</span>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Main Column -->
+      <div class="lg:col-span-8 space-y-8">
+        <!-- Hero Intro Card -->
+        <section class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-surface-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/30 text-indigo-700 dark:text-sky-300 text-xs font-bold mb-3">
+            <Sparkles class="w-3.5 h-3.5" />
+            <span>专题枢纽 · 手机 / 电脑 / 科学上网软件聚合</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
+            2026 梯子推荐：好用的稳定梯子、手机/电脑梯子与科学上网软件全指南
+          </h1>
+
+          <p class="mt-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            对于多数刚接触跨境网络的用户而言，网上五花八门的<strong>梯子推荐</strong>与<strong>科学上网软件推荐</strong>往往让人无从下手。实际上，一套真正<strong>好用的梯子推荐</strong>方案，核心在于“<strong>合规开源客户端 + 稳定高速的订阅线路</strong>”。本专题页将<strong>手机梯子推荐</strong>、<strong>电脑梯子推荐</strong>与高性价比的<strong>科学上网机场推荐</strong>进行系统分栏，若您需要查看完整三网晚高峰千兆压测总表，可直接返回主站
+            <a href="/" class="text-indigo-600 dark:text-sky-400 font-bold underline hover:opacity-80">2026 稳定机场推荐</a>
+            榜单对比。
+          </p>
+
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <a href="#mobile-tizi" class="p-3.5 rounded-2xl bg-slate-50 dark:bg-surface-950 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors flex items-center gap-2.5">
+              <Smartphone class="w-5 h-5 text-indigo-600 shrink-0" />
+              <div>
+                <div class="font-bold text-slate-900 dark:text-white">手机梯子推荐</div>
+                <div class="text-[11px] text-slate-500">iOS / Android 一键导入</div>
+              </div>
+            </a>
+            <a href="#desktop-tizi" class="p-3.5 rounded-2xl bg-slate-50 dark:bg-surface-950 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors flex items-center gap-2.5">
+              <Monitor class="w-5 h-5 text-sky-600 shrink-0" />
+              <div>
+                <div class="font-bold text-slate-900 dark:text-white">电脑梯子推荐</div>
+                <div class="text-[11px] text-slate-500">Windows / macOS 全接管</div>
+              </div>
+            </a>
+            <a href="#software-tizi" class="p-3.5 rounded-2xl bg-slate-50 dark:bg-surface-950 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 transition-colors flex items-center gap-2.5">
+              <Layers class="w-5 h-5 text-emerald-600 shrink-0" />
+              <div>
+                <div class="font-bold text-slate-900 dark:text-white">科学上网软件推荐</div>
+                <div class="text-[11px] text-slate-500">开源防漏 · 协议全兼容</div>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Section 1: 手机梯子推荐 -->
+        <section id="mobile-tizi" class="scroll-mt-24 p-6 sm:p-8 rounded-3xl bg-white dark:bg-surface-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 flex items-center justify-center">
+              <Smartphone class="w-5 h-5" />
+            </div>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">一、手机梯子推荐（iPhone iOS 与安卓通用方案）</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">低功耗后台驻留 · 4G/5G 切换秒重连 · 支持分应用代理</p>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            移动端网络环境频繁在 Wi-Fi 与蜂窝数据之间切换，因此<strong>手机梯子推荐</strong>最看重两点：第一是客户端在后台的省电性与断网重连速度；第二是订阅节点是否具备不过墙的内网专线，防止手机端频繁断流。
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-surface-950 border border-slate-200/80 dark:border-slate-800 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-slate-900 dark:text-white">iOS 苹果手机梯子方案</span>
+                <span class="px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300 font-bold text-[10px]">iPhone / iPad</span>
+              </div>
+              <ul class="space-y-1.5 text-slate-600 dark:text-slate-300">
+                <li class="flex items-start gap-1.5"><CheckCircle2 class="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" /><span><strong>主力软件</strong>：Shadowrocket（小火箭，美区 App Store $2.99 买断）或 Stash。</span></li>
+                <li class="flex items-start gap-1.5"><CheckCircle2 class="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" /><span><strong>适配要点</strong>：支持 VLESS / Trojan / Shadowsocks 一键扫码导入与按需求自动切换规则。</span></li>
+              </ul>
+              <a href="/posts/shadowrocket-airport-2026.html" class="inline-flex items-center gap-1 text-indigo-600 dark:text-sky-400 font-bold hover:underline pt-1">
+                <span>查看 Shadowrocket 机场推荐详情</span>
+                <ArrowRight class="w-3 h-3" />
+              </a>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-surface-950 border border-slate-200/80 dark:border-slate-800 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-slate-900 dark:text-white">Android 安卓手机梯子方案</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold text-[10px]">免费开源</span>
+              </div>
+              <ul class="space-y-1.5 text-slate-600 dark:text-slate-300">
+                <li class="flex items-start gap-1.5"><CheckCircle2 class="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" /><span><strong>主力软件</strong>：Clash Meta for Android、v2rayNG 或 Hiddify Next。</span></li>
+                <li class="flex items-start gap-1.5"><CheckCircle2 class="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" /><span><strong>适配要点</strong>：支持分应用代理（仅让海外 App 走代理，国内微信/支付宝直连）。</span></li>
+              </ul>
+              <a href="/posts/windows-android-client-airport.html" class="inline-flex items-center gap-1 text-indigo-600 dark:text-sky-400 font-bold hover:underline pt-1">
+                <span>查看安卓 v2rayNG / sing-box 指南</span>
+                <ArrowRight class="w-3 h-3" />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: 电脑梯子推荐 -->
+        <section id="desktop-tizi" class="scroll-mt-24 p-6 sm:p-8 rounded-3xl bg-white dark:bg-surface-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-500/10 text-sky-600 flex items-center justify-center">
+              <Monitor class="w-5 h-5" />
+            </div>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">二、电脑梯子推荐（Windows / macOS 桌面级稳定方案）</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">千兆跑满 · TUN 虚拟网卡全局接管终端与开发工具</p>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            在桌面办公、GitHub 拉取代码、AI 编程（Cursor / Claude）以及 4K YouTube 观影场景下，<strong>电脑梯子推荐</strong>重点考察 TUN 模式兼容性与高并发连接数表现。普通浏览器代理往往无法接管命令行或桌面软件，因此建议优先使用支持 Mihomo 或 sing-box 内核的客户端。
+          </p>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                  <th class="py-2.5 px-3 font-bold">平台</th>
+                  <th class="py-2.5 px-3 font-bold">推荐科学上网软件</th>
+                  <th class="py-2.5 px-3 font-bold">核心优势</th>
+                  <th class="py-2.5 px-3 font-bold">获取方式</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-slate-700 dark:text-slate-300">
+                <tr>
+                  <td class="py-3 px-3 font-bold">Windows 10/11</td>
+                  <td class="py-3 px-3 font-semibold text-indigo-600 dark:text-sky-400">Clash Verge Rev / v2rayN</td>
+                  <td class="py-3 px-3">开源无广告、TUN 一键开启、规则分流精准</td>
+                  <td class="py-3 px-3"><a href="/posts/clash-airport-2026.html" class="underline font-semibold">Clash 适配指南</a></td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-bold">macOS (Apple Silicon)</td>
+                  <td class="py-3 px-3 font-semibold text-indigo-600 dark:text-sky-400">Clash Verge Rev / Surge / Stash</td>
+                  <td class="py-3 px-3">原生 ARM64 编译、低内存占用、增强模式稳定</td>
+                  <td class="py-3 px-3"><a href="/posts/ios-mac-client-airport.html" class="underline font-semibold">Mac 高阶精选</a></td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-bold">Linux / 极客路由</td>
+                  <td class="py-3 px-3 font-semibold text-indigo-600 dark:text-sky-400">sing-box / Mihomo</td>
+                  <td class="py-3 px-3">支持 Reality、Hysteria2 等最新抗封锁协议</td>
+                  <td class="py-3 px-3"><a href="/posts/windows-android-client-airport.html" class="underline font-semibold">sing-box 指南</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 3: 稳定梯子推荐 & 便宜梯子推荐 (科学上网机场推荐榜单) -->
+        <section id="software-tizi" class="scroll-mt-24 p-6 sm:p-8 rounded-3xl bg-white dark:bg-surface-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+                <Zap class="w-5 h-5" />
+              </div>
+              <div>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">三、2026 稳定梯子推荐与便宜梯子推荐实测榜单</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">全部经 /go.html 安全中转 · 拒绝年付杀猪盘 · 统一支持主流科学上网软件</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            选好软件后，最关键的一步是挑选靠谱的<strong>科学上网机场推荐</strong>订阅。以下榜单结合 2026 晚高峰压测成绩筛选，既包含追求极致稳定的 IEPL 专线，也涵盖适合学生党的<strong>便宜梯子推荐</strong>（月付 ¥7~¥15 起）：
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {activeAirports.map((airport, idx) => (
+              <div class="p-5 rounded-2xl bg-slate-50 dark:bg-surface-950 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xl">{airport.logo}</span>
+                      <h3 class="font-black text-base text-slate-900 dark:text-white">{airport.name}</h3>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-sky-300">
+                      TOP {idx + 1} · {airport.rating}分
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{airport.tagline}</p>
+                  <div class="mt-3 flex flex-wrap gap-1.5 text-[11px]">
+                    <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-semibold text-slate-700 dark:text-slate-300">
+                      价格：{airport.priceRange}
+                    </span>
+                    <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-semibold text-emerald-600 dark:text-emerald-400">
+                      峰值：{airport.speedPeak}
+                    </span>
+                    <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-semibold text-sky-600 dark:text-sky-400">
+                      线路：{airport.linesType}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 pt-3 border-t border-slate-200/80 dark:border-slate-800">
+                  <a
+                    href={`/go.html?id=${airport.id}`}
+                    target="_blank"
+                    rel="nofollow sponsored noopener"
+                    class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition-colors"
+                  >
+                    <span>直达官网（券:{airport.coupon?.code || '官网'}）</span>
+                    <ExternalLink class="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href={airport.reviewUrl}
+                    class="px-3 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition-colors"
+                  >
+                    详情
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-surface-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <h2 class="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+            <HelpCircle class="w-5 h-5 text-indigo-600" />
+            <span>2026 梯子与科学上网软件常见问题解答</span>
+          </h2>
+          <div class="space-y-3 text-xs sm:text-sm">
+            {faqSchema.mainEntity.map((item) => (
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-surface-950 border border-slate-200/80 dark:border-slate-800">
+                <h3 class="font-bold text-slate-900 dark:text-white">{item.name}</h3>
+                <p class="text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed text-xs">{item.acceptedAnswer.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- Bottom Summary & Internal Link Equity Return + Cross Links -->
+        <section class="p-6 sm:p-8 rounded-3xl bg-indigo-50/70 dark:bg-surface-900 border border-indigo-200 dark:border-indigo-500/30 space-y-4">
+          <h2 class="text-lg font-black text-slate-900 dark:text-white">总结与更多深度评测推荐</h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            无论是寻找<strong>手机梯子推荐</strong>还是<strong>电脑梯子推荐</strong>，都建议遵循“先月付试用、再长期主力”的原则，并搭配开源安全的科学上网软件使用。如需查看更多专线测速数据与三网延迟矩阵，欢迎返回
+            <a href="/" class="text-indigo-600 dark:text-sky-400 font-bold underline">高性价比专线机场推荐</a>
+            首页查看实时更新的完整榜单。
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs pt-2">
+            <a href="/posts/clash-airport-2026.html" class="p-3 rounded-xl bg-white dark:bg-surface-950 border border-slate-200 dark:border-slate-800 font-bold text-slate-800 dark:text-slate-200 hover:border-indigo-400">
+              → Clash 机场推荐：Clash Verge / Meta 稳定节点整理
+            </a>
+            <a href="/posts/shadowrocket-airport-2026.html" class="p-3 rounded-xl bg-white dark:bg-surface-950 border border-slate-200 dark:border-slate-800 font-bold text-slate-800 dark:text-slate-200 hover:border-indigo-400">
+              → Shadowrocket 机场推荐：2026 小火箭订阅挑选指南
+            </a>
+            <a href="/posts/cheap-pay-as-you-go-airport.html" class="p-3 rounded-xl bg-white dark:bg-surface-950 border border-slate-200 dark:border-slate-800 font-bold text-slate-800 dark:text-slate-200 hover:border-indigo-400">
+              → 高性价比与便宜机场推荐：按量计费与月付对比
+            </a>
+            <a href="/posts/chatgpt-ai-streaming-airport.html" class="p-3 rounded-xl bg-white dark:bg-surface-950 border border-slate-200 dark:border-slate-800 font-bold text-slate-800 dark:text-slate-200 hover:border-indigo-400">
+              → ChatGPT 与流媒体解锁机场推荐：AI / TikTok 怎么选
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="lg:col-span-4 sticky top-20">
+        <Sidebar />
+      </div>
+    </div>
+  </div>
+</BaseLayout>
